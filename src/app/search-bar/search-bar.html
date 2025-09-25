@@ -1,0 +1,33 @@
+<nav class="navbar navbar-expand-lg bg-white border-bottom border-dark" style="box-shadow:none;">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-2" routerLink="/" style="color:#111;">
+      <span class="fw-bolder" style="color:#111;">SEARCH</span>
+    </a>
+    <div class="d-flex w-50 mx-4">
+      <form class="d-flex w-100" (submit)="onSearch($event)" role="search">
+        <div class="input-group">
+          <input id="search-input"
+                 class="form-control border-dark bg-white"
+                 type="search"
+                 placeholder="Search articles here"
+                 [(ngModel)]="searchTerm"
+                 (input)="onInputChange()"
+                 name="searchTerm"
+                 aria-label="Search articles"
+                 style="color:#111; border-radius:0;">
+          <button *ngIf="searchTerm" 
+                  class="btn border-dark"
+                  type="button"
+                  (click)="clearSearch()"
+                  aria-label="Clear search"
+                  style="background:#fff; color:#111; border-radius:0;">
+            <i class="bi bi-x"></i>
+          </button>
+          <button class="btn border-dark ms-2" type="submit" style="background:#fff; color:#111; border-radius:0;">
+            <i class="bi bi-search"></i> Search
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</nav>

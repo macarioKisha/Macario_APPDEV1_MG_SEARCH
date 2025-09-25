@@ -1,0 +1,48 @@
+<div class="container mt-4">
+
+  <div class="row mb-3">
+    <div class="col-12">
+      <div *ngIf="searchTerm" class="alert alert-info">
+        <strong>{{ totalResults }}</strong> result{{ totalResults !== 1 ? 's' : '' }} found for 
+        "<strong>{{ searchTerm }}</strong>"
+      </div>
+      <div *ngIf="!searchTerm" class="alert alert-light">
+        Showing all <strong>{{ totalResults }}</strong> articles
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div *ngIf="searchTerm && !hasResults()" class="text-center py-5">
+        <div class="no-results">
+          <i class="bi bi-search display-1 text-muted"></i>
+          <h3 class="mt-3">No results found for "{{ searchTerm }}"</h3>
+          <p class="text-muted">Try different keywords or check for spelling errors</p>
+        </div>
+      </div>
+
+ 
+      <div *ngIf="hasResults()" class="results-list">
+        <div *ngFor="let result of filteredResults; let i = index" 
+             class="card mb-3 result-item">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-md-8">
+                <h5 class="card-title">
+                  <a [href]="result.url" 
+                     target="_blank" 
+                     class="text-decoration-none text-danger">
+                    {{ result.title }}
+                  </a>
+                </h5>
+                <p class="card-text text-muted mb-1">{{ result.description }}</p>
+                <small class="text-muted">{{ result.url }}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
